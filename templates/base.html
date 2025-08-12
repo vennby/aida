@@ -4,8 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}AIDA{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
   </head>
   <body>
-    {% block body %}{% endblock %}
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">AIDA</div>
+      <a href="/">Dashboard</a>
+      <a href="/reports">Reports</a>
+      <a href="/analytics">Analytics</a>
+      <a href="/settings">Settings</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <div class="content">{% block content %}{% endblock %}</div>
+    </div>
   </body>
 </html>
