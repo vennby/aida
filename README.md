@@ -10,7 +10,7 @@
 
    ```bash
    git clone https://github.com/vennby/aida.git
-   cd easy-cv
+   cd aida
    ```
 
 2. Then, simply run this to first install the necessary libraries all at once.
