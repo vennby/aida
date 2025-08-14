@@ -1,3 +1,6 @@
 flask
 openpyxl
 bs4
+flask-login
+flask-wtf
+flask-sqlalchemy

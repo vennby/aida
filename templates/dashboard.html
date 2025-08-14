@@ -1,0 +1,99 @@
+{% extends "base.html" %} {% block content %}
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <h1>Welcome, {{ username }}!</h1>
+    <p>What would you like to do today?</p>
+    <div class="stats">
+      <span>📂 Projects: 5</span>
+      <span>📄 Datasets: 12</span>
+      <span>⚡ Avg Response: 2.3s</span>
+      <span>⏱ Last Analysis: 2h</span>
+    </div>
+  </section>
+
+  <div class="grid-layout">
+    <!-- Recent Activity -->
+    <section class="recent-activity card">
+      <h2>Recent Activity</h2>
+      <ul>
+        <li>
+          <strong>10:22 AM</strong> Ran “Sales Forecast Q3” - Completed ✅
+        </li>
+        <li>
+          <strong>09:15 AM</strong> Imported dataset ‘Employee Trends.csv’
+        </li>
+        <li>
+          <strong>Yesterday</strong> AI generated summary for “Customer
+          Retention Analysis”
+        </li>
+      </ul>
+      <div class="button-group">
+        <button class="btn">⬆ Upload Dataset</button>
+        <button class="btn">📊 Run New Analysis</button>
+        <button class="btn">📈 Generate Visualization</button>
+        <button class="btn">🤖 Ask AI</button>
+      </div>
+    </section>
+
+    <!-- Visual Insights -->
+    <section class="visual-insights card">
+      <h2>Visual Insights</h2>
+      <div class="charts">
+        <div class="chart">
+          <h3>Employment Sectors</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart">
+          <h3>Trend Over Last Month</h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- AI Insights -->
+  <section class="ai-insights card">
+    <p>
+      💡 <strong>Tip:</strong> You have 3 datasets with missing values over 15%.
+      Consider cleaning them before analysis.
+    </p>
+  </section>
+</main>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctxPie = document.getElementById("pieChart");
+  new Chart(ctxPie, {
+    type: "pie",
+    data: {
+      labels: ["Agriculture", "Industry", "Services"],
+      datasets: [
+        {
+          data: [20, 40, 40],
+          backgroundColor: ["#4dc9f6", "#f67019", "#f53794"],
+        },
+      ],
+    },
+  });
+
+  const ctxLine = document.getElementById("lineChart");
+  new Chart(ctxLine, {
+    type: "line",
+    data: {
+      labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+      datasets: [
+        {
+          label: "Trend",
+          data: [10, 20, 18, 25],
+          fill: false,
+          borderColor: "#4bc0c0",
+          tension: 0.1,
+        },
+      ],
+    },
+  });
+</script>
+{% endblock %}

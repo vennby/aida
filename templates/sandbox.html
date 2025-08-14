@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block content %}
+<h1>Sandbox</h1>
+<p>Run your own code for analysing data here.</p>
+
+<div id="editor">
+  # Hello there, developer! Feel free to write your Python program here :)
+  print("Hello, AIDA!")
+</div>
+<button id="run-btn">Run Code</button>
+
+<!-- Ace Editor CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.23.4/ace.js"></script>
+<script>
+  var editor = ace.edit("editor");
+  editor.setTheme("ace/theme/monokai");
+  editor.session.setMode("ace/mode/python");
+  editor.setFontSize(14);
+
+  document.getElementById("run-btn").addEventListener("click", function () {
+    const code = editor.getValue();
+    console.log("Code to run:", code);
+    // TODO: Send to backend via fetch() to execute
+  });
+</script>
+{% endblock %}

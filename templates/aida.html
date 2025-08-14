@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block content %}
+<h1>Ask AIDA</h1>
+<div class="ask-aida-container">
+  <div class="chat-header">
+    <div class="project-select">
+      <span>{{ current_project }}</span>
+      <i class="dropdown-icon">▼</i>
+    </div>
+  </div>
+
+  <div class="chat-window">
+    {% for msg in messages %}
+    <div
+      class="chat-message {{ 'user-message' if msg.sender == 'user' else 'ai-message' }}"
+    >
+      {% if msg.sender == 'ai' %}
+      <p>{{ msg.text }}</p>
+      {% if msg.image_url %}
+      <img
+        src="{{ msg.image_url }}"
+        alt="Generated Chart"
+        class="chart-image"
+      />
+      {% endif %} {% else %}
+      <p>{{ msg.text }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <form class="chat-input" method="POST" action="{{ url_for('ask_aida') }}">
+    <input
+      type="text"
+      name="message"
+      placeholder="Type your message..."
+      required
+    />
+    <button type="submit" class="send-btn">▶</button>
+  </form>
+</div>
+{% endblock %}
